@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ShopEasy — A demo online store for everyday essentials.">
+  <title>ShopEasy | Online Store</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- Skip link for keyboard and screen-reader accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand">ShopEasy</a>
+
+      <button
+        type="button"
+        id="menu-toggle"
+        class="icon-button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li>
+            <a href="#cart" id="cart-link" class="cart-link">
+              Cart <span id="cart-count" class="cart-badge" aria-live="polite">0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero banner -->
+    <section id="home" class="hero" aria-labelledby="home-heading">
+      <div class="hero-content">
+        <h1 id="home-heading">Everyday Essentials, Made Simple</h1>
+        <p>Discover curated demo goods designed for quality, comfort, and effortless daily living at ShopEasy.</p>
+        <a href="#products" class="btn btn-primary">Shop Now</a>
+      </div>
+      <div class="hero-media">
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='320' viewBox='0 0 480 320'%3E%3Crect width='480' height='320' rx='16' fill='%23eef2f7'/%3E%3Ccircle cx='240' cy='140' r='64' fill='%23cbd5e1'/%3E%3Crect x='140' y='224' width='200' height='20' rx='10' fill='%2394a3b8'/%3E%3C/svg%3E"
+          alt="ShopEasy curated collection showcase banner"
+          width="480"
+          height="320"
+        >
+      </div>
+    </section>
+
+    <!-- Product catalog (cards populated dynamically by js/app.js) -->
+    <section id="products" class="products-section" aria-labelledby="products-heading">
+      <h2 id="products-heading">Products</h2>
+
+      <div class="product-controls">
+        <div class="control-group">
+          <label for="product-search">Search products</label>
+          <input
+            type="search"
+            id="product-search"
+            name="search"
+            placeholder="Search by name or keyword..."
+          >
+        </div>
+
+        <div class="control-group">
+          <label for="category-filter">Category</label>
+          <select id="category-filter" name="category">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="sort-select">Sort by</label>
+          <select id="sort-select" name="sort">
+            <option value="default">Default</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="product-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- About section using semantic article elements -->
+    <section id="about" class="about-section" aria-labelledby="about-heading">
+      <h2 id="about-heading">About ShopEasy</h2>
+
+      <div class="about-grid">
+        <article class="about-card">
+          <h3>Our Story</h3>
+          <p>ShopEasy is a demo storefront built to showcase clean, accessible web design and straightforward online shopping without clutter.</p>
+        </article>
+
+        <article class="about-card">
+          <h3>Thoughtful Selection</h3>
+          <p>Every item in our catalog is chosen to demonstrate simple filtering, instant search, and an intuitive cart experience.</p>
+        </article>
+
+        <article class="about-card">
+          <h3>Customer First</h3>
+          <p>From clear pricing to keyboard-friendly navigation, we prioritize clarity and usability at every step.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Demo contact form (no backend) -->
+    <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact Us</h2>
+      <p>Have a question about ShopEasy? Send us a message using the demo form below.</p>
+
+      <form id="contact-form" class="contact-form">
+        <div class="form-field">
+          <label for="contact-name">Name</label>
+          <input type="text" id="contact-name" name="name" required autocomplete="name">
+        </div>
+
+        <div class="form-field">
+          <label for="contact-email">Email</label>
+          <input type="email" id="contact-email" name="email" required autocomplete="email">
+        </div>
+
+        <div class="form-field">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="4" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Send Message</button>
+
+        <p id="contact-thank-you" class="form-feedback" role="status" aria-live="polite" hidden>
+          Thank you for your message! This is a demo store, so no message was sent to a server.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Shopping cart sidebar (items populated dynamically by js/app.js) -->
+  <aside id="cart" class="cart-sidebar" aria-labelledby="cart-heading">
+    <div class="cart-header">
+      <h2 id="cart-heading">Your Cart</h2>
+      <button type="button" id="close-cart" class="icon-button" aria-label="Close shopping cart">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <p id="cart-empty" class="cart-empty">Your cart is empty</p>
+
+    <ul id="cart-items" class="cart-items"></ul>
+
+    <div class="cart-footer">
+      <form id="discount-form" class="discount-form" novalidate>
+        <label for="discount-input">Discount code</label>
+        <div class="discount-input-group">
+          <input
+            type="text"
+            id="discount-input"
+            name="discountCode"
+            placeholder="e.g. SAVE10"
+            autocomplete="off"
+          >
+          <button type="submit" id="apply-discount" class="btn btn-secondary">Apply</button>
+        </div>
+        <p id="discount-message" class="discount-message" role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <div id="cart-summary" class="cart-summary">
+        <p class="cart-subtotal">
+          Subtotal: <strong id="cart-subtotal">₹0.00</strong>
+        </p>
+        <p class="cart-discount">
+          <span id="discount-label">Discount:</span> <strong id="cart-discount">₹0.00</strong>
+        </p>
+        <p class="cart-total">
+          Total: <strong id="cart-total">₹0.00</strong>
+        </p>
+      </div>
+
+      <p id="shipping-message" class="shipping-message" hidden></p>
+      <button type="button" id="clear-cart" class="btn btn-secondary">Clear Cart</button>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 ShopEasy (Demo Brand). Built with plain semantic HTML.</p>
+  </footer>
+
+  <!-- Live region for toast feedback notifications -->
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
