@@ -16,20 +16,30 @@
     <div class="header-inner">
       <a href="#home" class="brand">ShopEasy</a>
 
-      <button
-        type="button"
-        id="menu-toggle"
-        class="icon-button"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-        aria-controls="primary-nav"
-      >
-        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
+      <div class="header-actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-button theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >🌙</button>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="icon-button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
 
       <nav id="primary-nav" class="site-nav" aria-label="Primary navigation">
         <ul>
@@ -37,6 +47,11 @@
           <li><a href="#products">Products</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
+          <li>
+            <a href="#products" id="wishlist-link" class="wishlist-link">
+              Wishlist <span id="wishlist-count" class="wishlist-badge" aria-live="polite">0</span>
+            </a>
+          </li>
           <li>
             <a href="#cart" id="cart-link" class="cart-link">
               Cart <span id="cart-count" class="cart-badge" aria-live="polite">0</span>
@@ -54,14 +69,6 @@
         <h1 id="home-heading">Everyday Essentials, Made Simple</h1>
         <p>Discover curated demo goods designed for quality, comfort, and effortless daily living at ShopEasy.</p>
         <a href="#products" class="btn btn-primary">Shop Now</a>
-      </div>
-      <div class="hero-media">
-        <img
-          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='320' viewBox='0 0 480 320'%3E%3Crect width='480' height='320' rx='16' fill='%23eef2f7'/%3E%3Ccircle cx='240' cy='140' r='64' fill='%23cbd5e1'/%3E%3Crect x='140' y='224' width='200' height='20' rx='10' fill='%2394a3b8'/%3E%3C/svg%3E"
-          alt="ShopEasy curated collection showcase banner"
-          width="480"
-          height="320"
-        >
       </div>
     </section>
 
@@ -95,6 +102,13 @@
             <option value="price-desc">Price: High to Low</option>
             <option value="name-asc">Name: A to Z</option>
           </select>
+        </div>
+
+        <div class="control-group control-group--checkbox">
+          <label for="wishlist-only" class="checkbox-label">
+            <input type="checkbox" id="wishlist-only" name="wishlistOnly">
+            <span>Show wishlist only</span>
+          </label>
         </div>
       </div>
 
@@ -205,6 +219,33 @@
   <footer class="site-footer">
     <p>&copy; 2026 ShopEasy (Demo Brand). Built with plain semantic HTML.</p>
   </footer>
+
+  <button
+    type="button"
+    id="back-to-top"
+    class="back-to-top"
+    aria-label="Back to top"
+    hidden
+  >↑</button>
+
+  <!-- Product Details modal -->
+  <div id="product-modal-backdrop" class="modal-backdrop" hidden>
+    <div
+      id="product-modal"
+      class="product-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-product-title"
+    >
+      <button
+        type="button"
+        id="modal-close"
+        class="icon-button modal-close"
+        aria-label="Close product details"
+      >✕</button>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
 
   <!-- Live region for toast feedback notifications -->
   <div id="toast" role="status" aria-live="polite"></div>

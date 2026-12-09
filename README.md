@@ -37,6 +37,10 @@ nexora-assessment/
    ```
    Then visit `http://localhost:8000`.
 
+### Usage Notes
+- **Discount codes**: In the cart's *Discount code* field, enter `SAVE10` (`10%` off) or `WELCOME5` (`5%` off). Codes are case-insensitive, only one code can be active at a time, and any active discount clears automatically when the cart is emptied.
+- **Free shipping**: Subtotals of `₹1,000.00` or more qualify for free shipping; lower subtotals show the remaining amount needed.
+
 ## 5. How to Compile and Run the C++ Program
 
 Open a terminal inside `cpp-inventory/` and run the command for your operating system:
@@ -46,39 +50,49 @@ Open a terminal inside `cpp-inventory/` and run the command for your operating s
   g++ -std=c++17 -Wall -Wextra inventory.cpp -o inventory.exe
   .\inventory.exe
   ```
-- **macOS**:
+- **macOS / Linux**:
   ```bash
   g++ -std=c++17 -Wall -Wextra inventory.cpp -o inventory
   ./inventory
   ```
-- **Linux**:
-  ```bash
-  g++ -std=c++17 -Wall -Wextra inventory.cpp -o inventory
-  ./inventory
-  ```
+
+### Console Menu Options
+1. **Add product** — Validates unique ID, non-empty name, and non-negative price/quantity.
+2. **Display all products** — Prints all products in an aligned `<iomanip>` table.
+3. **Search product by ID** — Finds and displays a single product, or prints `"Product not found."`.
+4. **Update quantity** — Updates stock quantity for an existing product ID.
+5. **Calculate total inventory value** — Sums `price * quantity` across all products.
+6. **Low-stock report** — Lists products with quantity below a user-entered threshold.
+7. **Delete product** — Prompts for `y/n` confirmation before removing a product by ID.
+8. **Exit** — Exits the program.
 
 ## 6. Features Implemented
 
 ### ShopEasy Website
 - [x] Semantic, accessible HTML5 layout with skip-to-content link and responsive navigation
 - [x] Mobile-first layout (`360px`, `768px`, `1280px`) with 1 / 2 / 3-column product grid and desktop cart sidebar
-- [x] Live case-insensitive search, dynamic category filter, and sorting (`Default`, `Price: Low to High`, `Price: High to Low`, `Name: A to Z`)
+- [x] Live case-insensitive search and dynamic category filter
 - [x] Shopping cart with add, `+` / `−` quantity controls, remove, clear cart, toast feedback, and `localStorage` persistence
-- [x] Stock tracking (`Out of Stock` badge, disabled Add to Cart button, and max-quantity check)
-- [x] Free-shipping threshold message (`₹1,000` limit)
-- [x] Discount code support (`SAVE10` for 10% off, `WELCOME5` for 5% off) with accurate paise rounding
 - [x] Demo contact form with client-side validation and thank-you message
 
 ### C++ Console Inventory Manager
-- [x] Add product with duplicate ID, empty name, and negative price/quantity checks
-- [x] Display all products in an aligned `<iomanip>` table
-- [x] Search product by ID and update quantity
-- [x] Calculate total inventory value
-- [x] Low-stock report (`showLowStock`) using a user-entered threshold
-- [x] Delete product (`deleteProduct`) with `y/n` confirmation
+- [x] Add, display, search, update quantity, and calculate total inventory value
 - [x] Safe input validation (`std::cin.fail()`, `clear()`, `ignore()`, and `EOF` handling)
 
-## 7. Screenshots
+## 7. Extra Features
+
+### Website Enhancements
+- [x] **Free-shipping message**: Displays remaining amount for free shipping (`₹1,000` threshold) or `"You get free shipping!"`.
+- [x] **Sort products**: Sort filtered catalog by `Default`, `Price: Low to High`, `Price: High to Low`, or `Name: A to Z`.
+- [x] **Discount code**: Supports `SAVE10` (`10%`) and `WELCOME5` (`5%`) with paise-accurate rounding.
+- [x] **Out-of-stock badge**: Shows an `"Out of Stock"` badge, disables Add to Cart on `0`-stock items, and caps cart quantities at available stock.
+
+### C++ Enhancements
+- [x] **Low-stock report**: Displays items below a user-specified stock threshold in the aligned table format.
+- [x] **Delete product**: Removes an item by ID after `y/n` confirmation.
+- [ ] **Sort inventory**: *Not yet implemented in `cpp-inventory/inventory.cpp`.*
+
+## 8. Screenshots
 
 Add your captured screenshots to a `screenshots/` folder using these paths:
 
@@ -86,14 +100,14 @@ Add your captured screenshots to a `screenshots/` folder using these paths:
 - ![ShopEasy Storefront (Mobile)](screenshots/website-mobile.png)
 - ![C++ Inventory Console Menu](screenshots/cpp-inventory-cli.png)
 
-## 8. Known Limitations
+## 9. Known Limitations
 
 - **No backend or real checkout**: The website is front-end only; there is no server, user account system, or real payment processing.
 - **Browser-only persistence**: Cart items are stored locally in `localStorage` (per browser/device), and active discount codes reset on page reload.
 - **Placeholder media**: Product cards use emoji icons instead of hosted product images.
 - **In-memory C++ storage**: The C++ inventory does not save to a file or database; all data resets when the program exits.
 
-## 9. Individual Contribution & AI-Tools Disclosure
+## 10. Individual Contribution & AI-Tools Disclosure
 
 > *Replace the placeholders below before submitting.*
 

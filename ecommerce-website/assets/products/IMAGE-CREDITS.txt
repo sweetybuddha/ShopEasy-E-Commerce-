@@ -1,0 +1,23 @@
+ShopEasy Product Image Credits
+==============================
+
+All 10 product images in this directory are original AI-generated studio product
+visuals created specifically for the ShopEasy demo storefront (with no brand
+logos, text overlays, or copyrighted images copied from external websites).
+
+Generation & Processing Method:
+- Generated via Antigravity's built-in image generation tool from custom
+  1:1 studio product briefs on plain off-white backgrounds.
+- Resized to 600x600 px and optimized as JPEG (quality=85) using Python Pillow.
+
+Files:
+1. headphones.jpg — Wireless Noise-Cancelling Headphones (25.7 KB, 600x600)
+2. watch.jpg      — Smart Fitness Watch (23.3 KB, 600x600)
+3. speaker.jpg    — Portable Bluetooth Speaker (41.1 KB, 600x600)
+4. tshirt.jpg     — Organic Cotton Crew T-Shirt (24.1 KB, 600x600)
+5. hoodie.jpg     — Lightweight Zip Hoodie (37.7 KB, 600x600)
+6. backpack.jpg   — Canvas Everyday Backpack (35.9 KB, 600x600)
+7. sunglasses.jpg — Polarized Classic Sunglasses (17.4 KB, 600x600)
+8. bottle.jpg     — Insulated Stainless Bottle (14.0 KB, 600x600)
+9. mug-set.jpg    — Ceramic Pour-Over Coffee Mug Set (23.3 KB, 600x600)
+10. desk-lamp.jpg — Warm LED Desk Lamp (12.4 KB, 600x600)
