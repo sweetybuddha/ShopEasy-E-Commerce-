@@ -7,6 +7,68 @@
 #include <string>
 #include <vector>
 
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+#ifndef ENABLE_VIRTUAL_TERMINAL_PROCESSING
+#define ENABLE_VIRTUAL_TERMINAL_PROCESSING 0x0004
+#endif
+#endif
+
+constexpr const char* kColorGreen = "\033[32m";
+constexpr const char* kColorRed = "\033[31m";
+constexpr const char* kColorReset = "\033[0m";
+
+constexpr int kIdColWidth = 6;
+constexpr int kNameColWidth = 24;
+constexpr int kPriceColWidth = 11;
+constexpr int kQtyColWidth = 9;
+constexpr int kTotalColWidth = 14;
+constexpr int kTableWidth =
+    kIdColWidth + kNameColWidth + kPriceColWidth + kQtyColWidth + kTotalColWidth;
+
+bool gAnsiColorsEnabled = false;
+
+// Enables ANSI virtual terminal processing on Windows; returns false if
+// unsupported so the program continues safely without colour escape codes.
+bool enableAnsiColors() {
+#ifdef _WIN32
+    const HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    if (hOut == INVALID_HANDLE_VALUE || hOut == nullptr) {
+        return false;
+    }
+    DWORD mode = 0;
+    if (!GetConsoleMode(hOut, &mode)) {
+        return false;
+    }
+    if ((mode & ENABLE_VIRTUAL_TERMINAL_PROCESSING) != 0) {
+        return true;
+    }
+    return SetConsoleMode(hOut, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING) != 0;
+#else
+    return true;
+#endif
+}
+
+const char* colorOrEmpty(const char* colorCode) {
+    return gAnsiColorsEnabled ? colorCode : "";
+}
+
+void printSuccess(const std::string& message) {
+    std::cout << colorOrEmpty(kColorGreen) << message
+              << colorOrEmpty(kColorReset) << '\n';
+}
+
+void printError(const std::string& message) {
+    std::cout << colorOrEmpty(kColorRed) << message
+              << colorOrEmpty(kColorReset) << '\n';
+}
+
 struct Product {
     int id;
     std::string name;
@@ -15,7 +77,12 @@ struct Product {
 };
 
 void displayMenu() {
-    std::cout << "\n=== ShopEasy Inventory Menu ===\n"
+    std::cout << "\n============================================================\n"
+              << "                INVENTORY MANAGEMENT SYSTEM\n"
+              << "============================================================\n"
+              << colorOrEmpty(kColorGreen)
+              << "=== ShopEasy Inventory Menu ==="
+              << colorOrEmpty(kColorReset) << '\n'
               << "1) Add product\n"
               << "2) Display all products\n"
               << "3) Search product by ID\n"
@@ -51,17 +118,19 @@ int readInt(const std::string& prompt, int min) {
                 return min;
             }
             clearBadInput();
-            std::cout << "Invalid input. Please enter a valid integer.\n";
+            printError("Invalid input. Please enter a valid integer.");
             continue;
         }
 
         if (hasTrailingNonSpace()) {
-            std::cout << "Invalid input. Please enter a valid integer.\n";
+            printError("Invalid input. Please enter a valid integer.");
             continue;
         }
 
         if (value < min) {
-            std::cout << "Value must be at least " << min << ".\n";
+            std::cout << colorOrEmpty(kColorRed)
+                      << "Value must be at least " << min << "."
+                      << colorOrEmpty(kColorReset) << '\n';
             continue;
         }
 
@@ -80,18 +149,20 @@ double readDouble(const std::string& prompt, double min) {
                 return min;
             }
             clearBadInput();
-            std::cout << "Invalid input. Please enter a valid number.\n";
+            printError("Invalid input. Please enter a valid number.");
             continue;
         }
 
         if (hasTrailingNonSpace()) {
-            std::cout << "Invalid input. Please enter a valid number.\n";
+            printError("Invalid input. Please enter a valid number.");
             continue;
         }
 
         if (!std::isfinite(value) || value < min) {
             std::cout << std::fixed << std::setprecision(2)
-                      << "Value must be at least " << min << ".\n";
+                      << colorOrEmpty(kColorRed)
+                      << "Value must be at least " << min << "."
+                      << colorOrEmpty(kColorReset) << '\n';
             continue;
         }
 
@@ -109,7 +180,7 @@ std::string readNonEmptyLine(const std::string& prompt) {
 
         const std::size_t first = text.find_first_not_of(" \t\r\n");
         if (first == std::string::npos) {
-            std::cout << "Input cannot be empty. Please try again.\n";
+            printError("Input cannot be empty. Please try again.");
             continue;
         }
 
@@ -137,7 +208,7 @@ bool readYesNo(const std::string& prompt) {
             }
         }
 
-        std::cout << "Invalid input. Please enter 'y' or 'n'.\n";
+        printError("Invalid input. Please enter 'y' or 'n'.");
     }
 }
 
@@ -151,19 +222,20 @@ int findIndexById(const std::vector<Product>& inventory, int id) {
 }
 
 void printTableHeader() {
-    std::cout << std::left
-              << std::setw(8) << "ID"
-              << std::setw(28) << "Name"
+    std::cout << "\nPRODUCT INVENTORY\n"
+              << std::left
+              << std::setw(kIdColWidth) << "ID"
+              << std::setw(kNameColWidth) << "Name"
               << std::right
-              << std::setw(12) << "Price"
-              << std::setw(12) << "Quantity"
-              << std::setw(14) << "Total Value"
+              << std::setw(kPriceColWidth) << "Price"
+              << std::setw(kQtyColWidth) << "Quantity"
+              << std::setw(kTotalColWidth) << "Total Value"
               << '\n';
-    std::cout << std::string(74, '-') << '\n';
+    std::cout << std::string(static_cast<std::size_t>(kTableWidth), '-') << '\n';
 }
 
 std::string formatTableName(const std::string& name) {
-    constexpr std::size_t maxDisplayWidth = 27;
+    constexpr std::size_t maxDisplayWidth = static_cast<std::size_t>(kNameColWidth - 1);
     if (name.size() <= maxDisplayWidth) {
         return name;
     }
@@ -173,12 +245,12 @@ std::string formatTableName(const std::string& name) {
 void printProductRow(const Product& product) {
     const double lineTotal = product.price * product.quantity;
     std::cout << std::left
-              << std::setw(8) << product.id
-              << std::setw(28) << formatTableName(product.name)
+              << std::setw(kIdColWidth) << product.id
+              << std::setw(kNameColWidth) << formatTableName(product.name)
               << std::right << std::fixed << std::setprecision(2)
-              << std::setw(12) << product.price
-              << std::setw(12) << product.quantity
-              << std::setw(14) << lineTotal
+              << std::setw(kPriceColWidth) << product.price
+              << std::setw(kQtyColWidth) << product.quantity
+              << std::setw(kTotalColWidth) << lineTotal
               << '\n';
 }
 
@@ -189,7 +261,9 @@ void addProduct(std::vector<Product>& inventory) {
     }
 
     if (findIndexById(inventory, id) != -1) {
-        std::cout << "Error: A product with ID " << id << " already exists.\n";
+        std::cout << colorOrEmpty(kColorRed)
+                  << "Error: A product with ID " << id << " already exists."
+                  << colorOrEmpty(kColorReset) << '\n';
         return;
     }
 
@@ -209,7 +283,7 @@ void addProduct(std::vector<Product>& inventory) {
     }
 
     inventory.push_back(Product{id, name, price, quantity});
-    std::cout << "Product added successfully.\n";
+    printSuccess("Product added successfully.");
 }
 
 void displayAll(const std::vector<Product>& inventory) {
@@ -232,7 +306,7 @@ void searchById(const std::vector<Product>& inventory) {
 
     const int index = findIndexById(inventory, id);
     if (index == -1) {
-        std::cout << "Product not found.\n";
+        printError("Product not found.");
         return;
     }
 
@@ -248,7 +322,7 @@ void updateQuantity(std::vector<Product>& inventory) {
 
     const int index = findIndexById(inventory, id);
     if (index == -1) {
-        std::cout << "Product not found.\n";
+        printError("Product not found.");
         return;
     }
 
@@ -258,7 +332,7 @@ void updateQuantity(std::vector<Product>& inventory) {
     }
 
     inventory[static_cast<std::size_t>(index)].quantity = newQuantity;
-    std::cout << "Quantity updated successfully.\n";
+    printSuccess("Quantity updated successfully.");
 }
 
 double totalValue(const std::vector<Product>& inventory) {
@@ -299,7 +373,7 @@ void deleteProduct(std::vector<Product>& products) {
 
     const int index = findIndexById(products, id);
     if (index == -1) {
-        std::cout << "Product not found.\n";
+        printError("Product not found.");
         return;
     }
 
@@ -315,10 +389,11 @@ void deleteProduct(std::vector<Product>& products) {
     }
 
     products.erase(products.begin() + static_cast<std::ptrdiff_t>(index));
-    std::cout << "Product deleted successfully.\n";
+    printSuccess("Product deleted successfully.");
 }
 
 int main() {
+    gAnsiColorsEnabled = enableAnsiColors();
     std::vector<Product> inventory;
     bool running = true;
 
@@ -358,7 +433,7 @@ int main() {
                 running = false;
                 break;
             default:
-                std::cout << "Invalid menu choice. Please select an option between 1 and 8.\n";
+                printError("Invalid menu choice. Please select an option between 1 and 8.");
                 break;
         }
     }
