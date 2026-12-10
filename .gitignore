@@ -1,0 +1,5 @@
+*.exe
+*.o
+*.out
+inventory
+.DS_Store

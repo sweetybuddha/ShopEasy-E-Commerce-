@@ -30,7 +30,10 @@ nexora-assessment/
 ├── cpp-inventory/
 │   └── inventory.cpp
 └── screenshots/
-    └── README.txt                  # Instructions for project screenshots
+    ├── website-desktop.png
+    ├── website-mobile.png
+    ├── website-cart.png
+    └── cpp-inventory-cli.png
 ```
 
 ## 4. How to Run the Website
@@ -127,21 +130,18 @@ All product images in `ecommerce-website/assets/products/` are original AI-gener
 
 ## 11. Individual Contribution & AI-Tools Disclosure
 
-* **Author:** Monica Budha 
-
-* **My Individual Contribution:**
-  * I read the assignment and planned the project by dividing it into modules: HTML structure, CSS and responsive design, JavaScript catalogue and cart, the C++ inventory program, testing, and documentation.
-  * I decided which extra features to add (discount code, free-shipping message, wishlist, product details view, dark mode, undo after Remove, out-of-stock badge, low-stock report, delete product).
-  * I prepared the prompts for each module, reviewed the code that was generated, and tested each feature before moving on to the next one.
-  * I chose the products, prices, and categories shown in the store.
-  * I took the screenshots and recorded the demo video myself.
-
-* **AI Tools Used:**
-  * **Claude:** used to understand the assignment, plan the modules, write and improve my prompts, review my C++ code for mistakes, and prepare my demo script and checklists.
-  * **ChatGPT:** used only to clear small doubts (for example, [what a specific function or concept means, or how a particular error message should be understood]). I did not use it to generate the project code.
-
-
-* **Verification:**
-  * I compiled the C++ program with `g++ -std=c++17 -Wall -Wextra` and ran it myself, testing add, display, search, update, delete, total value, the low-stock report, and invalid inputs (duplicate ID, unknown ID, letters instead of numbers, invalid menu choice).
-  * I opened the website in my browser and tested search, category filter, sort, add to cart, quantity buttons, Remove, Undo, the SAVE10 discount, Clear Cart, the wishlist, dark mode, and the mobile layout.
-  * I reviewed the code and can explain how the cart logic, the product details view, and the C++ functions work.
+- **Author**: Monica Budha 
+- **My Individual Contribution**:
+  - I read the assignment and planned the project by dividing it into modules: HTML structure, CSS and responsive design, JavaScript catalogue and cart, the C++ inventory program, testing, and documentation.
+  - I decided which extra features to add: product details view, wishlist, dark mode, undo after Remove, discount codes, free-shipping message, out-of-stock badge, low-stock report, and delete product.
+  - I wrote and refined the prompts for each module, reviewed the generated code, and tested each feature before moving on to the next one.
+  - I chose the product list, prices, and categories used in the store.
+  - I took the screenshots and recorded the demo video myself.
+- **AI Tools Used**:
+  - **Claude**: used to help me understand the assignment, plan the modules, write and improve my prompts, review my C++ code for mistakes, and prepare my demo script and checklists.
+  - **ChatGPT**: used for small doubts only ([what you asked, e.g. how a function or an error message works]). It was not used to generate the project code.
+  - AI-generated product images are described in `ecommerce-website/assets/products/IMAGE-CREDITS.txt`.
+- **Verification**:
+  - I compiled the C++ program with `g++ -std=c++17 -Wall -Wextra` and ran it myself, testing add, display, search, update, delete, total value, the low-stock report, and invalid inputs (duplicate ID, unknown ID, letters instead of numbers, invalid menu choice).
+  - I opened the website in my browser and tested search, category filter, sort, add to cart, quantity buttons, Remove, Undo, the SAVE10 discount, Clear Cart, the wishlist, dark mode, and the mobile layout.
+  - I reviewed the code and I can explain how the cart logic, the product details view, and the C++ functions work.
