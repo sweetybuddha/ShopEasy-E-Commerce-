@@ -135,11 +135,6 @@ All product images in `ecommerce-website/assets/products/` are original AI-gener
   * I prepared the prompts for each module, reviewed the code that was generated, and tested each feature before moving on to the next one.
   * I chose the products, prices, and categories shown in the store.
   * I took the screenshots and recorded the demo video myself.
-  * Problems I found and fixed during testing:
-    * [Example: the C++ table wrapped onto a second line in a narrow terminal, so I resized the window and the columns.]
-    * [Example: the hero banner showed a grey placeholder box, so I had it replaced.]
-    * [Example: product cards showed text placeholders instead of pictures because the image paths were wrong.]
-    * [Add any other real problem you found.]
 
 * **AI Tools Used:**
   * **Claude:** used to understand the assignment, plan the modules, write and improve my prompts, review my C++ code for mistakes, and prepare my demo script and checklists.
