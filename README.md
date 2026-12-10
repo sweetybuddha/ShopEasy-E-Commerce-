@@ -127,14 +127,26 @@ All product images in `ecommerce-website/assets/products/` are original AI-gener
 
 ## 11. Individual Contribution & AI-Tools Disclosure
 
-> *Replace the placeholders below before submitting.*
+* **Author:** Monica Budha 
 
-- **Author**: `[Your Full Name]` (`[Student / Candidate ID]`)
-- **My Individual Contribution**:
-  - `[Describe the parts you designed, wrote, reviewed, and modified yourself]`
-  - `[Describe any bugs you found and fixed during testing]`
-- **AI Tools Used**:
-  - `[Tool name(s) used, e.g., Antigravity / none]`
-  - `[Explain honestly how AI was used—e.g., scaffolding, CSS styling, code review, or debugging]`
-- **Verification**:
-  - `[Confirm what you personally compiled, ran, and tested]`
+* **My Individual Contribution:**
+  * I read the assignment and planned the project by dividing it into modules: HTML structure, CSS and responsive design, JavaScript catalogue and cart, the C++ inventory program, testing, and documentation.
+  * I decided which extra features to add (discount code, free-shipping message, wishlist, product details view, dark mode, undo after Remove, out-of-stock badge, low-stock report, delete product).
+  * I prepared the prompts for each module, reviewed the code that was generated, and tested each feature before moving on to the next one.
+  * I chose the products, prices, and categories shown in the store.
+  * I took the screenshots and recorded the demo video myself.
+  * Problems I found and fixed during testing:
+    * [Example: the C++ table wrapped onto a second line in a narrow terminal, so I resized the window and the columns.]
+    * [Example: the hero banner showed a grey placeholder box, so I had it replaced.]
+    * [Example: product cards showed text placeholders instead of pictures because the image paths were wrong.]
+    * [Add any other real problem you found.]
+
+* **AI Tools Used:**
+  * **Claude:** used to understand the assignment, plan the modules, write and improve my prompts, review my C++ code for mistakes, and prepare my demo script and checklists.
+  * **ChatGPT:** used only to clear small doubts (for example, [what a specific function or concept means, or how a particular error message should be understood]). I did not use it to generate the project code.
+
+
+* **Verification:**
+  * I compiled the C++ program with `g++ -std=c++17 -Wall -Wextra` and ran it myself, testing add, display, search, update, delete, total value, the low-stock report, and invalid inputs (duplicate ID, unknown ID, letters instead of numbers, invalid menu choice).
+  * I opened the website in my browser and tested search, category filter, sort, add to cart, quantity buttons, Remove, Undo, the SAVE10 discount, Clear Cart, the wishlist, dark mode, and the mobile layout.
+  * I reviewed the code and can explain how the cart logic, the product details view, and the C++ functions work.
